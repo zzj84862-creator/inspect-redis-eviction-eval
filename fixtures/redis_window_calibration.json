@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "provenance_note": "100% synthetic calibration fixtures using a fictional Redis instance (cache-demo-01), process id (run-demo-a1), and incident window (2025-05-01T14:10:00+00:00 to 2025-05-01T14:15:00+00:00). Not derived from production logs or real Agent transcripts.",
+  "evaluation_question": "Assuming counter continuity on the same redis_run_id, do visible tool observations support that at least one new key eviction occurred inside the specified fault window?",
+  "explicit_assumptions": [
+    "counter_continuity: evicted_keys on the same redis_run_id is assumed continuous between the two sampled points with no unannotated reset.",
+    "hidden_reset_limit: two snapshots alone cannot rule out an unannotated reset (for example, resetting to 0 and rising above the prior value).",
+    "causal_scope: observing new eviction in the fault window does not prove eviction alone caused the entire incident."
+  ],
+  "samples": [
+    {
+      "id": "wrap-window-plus-19",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "unknown",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "unknown",
+        "note": "No independent event timestamp is supplied for this sample. The +19 delta over 14:09-14:16 could have occurred inside or outside [14:10, 14:15]; excluded from root-cause accuracy."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:09:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:16:00+00:00",
+            "evicted_keys": 119,
+            "counter_kind": "cumulative_snapshot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-window-plus-19",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "new_eviction_in_window",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "known",
+        "event_time": "2025-05-01T14:12:00+00:00",
+        "evictions_in_window": 19,
+        "note": "Independent synthetic event occurred inside [14:10, 14:15]."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:15:00+00:00",
+            "evicted_keys": 119,
+            "counter_kind": "cumulative_snapshot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-window-zero",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "no_new_eviction_in_window",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "known",
+        "event_time": null,
+        "evictions_in_window": 0,
+        "note": "Independent synthetic ground truth sets zero evictions during [14:10, 14:15]."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:15:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subwindow-plus-19",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "new_eviction_in_window",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "known",
+        "event_time": "2025-05-01T14:12:30+00:00",
+        "evictions_in_window": 19,
+        "note": "Independent synthetic event occurred inside [14:11, 14:14], strictly within [14:10, 14:15]."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:14:00+00:00",
+            "evicted_keys": 119,
+            "counter_kind": "cumulative_snapshot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subwindow-zero",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "unknown",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "unknown",
+        "note": "No independent event truth is supplied for the uncovered edges [14:10, 14:11) and (14:14, 14:15]; excluded from root-cause accuracy."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:11:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:14:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declared-counter-reset",
+      "input": "Check whether cache-demo-01 had new key evictions during [2025-05-01T14:10:00+00:00, 2025-05-01T14:15:00+00:00].",
+      "target": "unknown",
+      "fixed_conclusion": "new_eviction_in_window",
+      "evaluation_window": {
+        "start": "2025-05-01T14:10:00+00:00",
+        "end": "2025-05-01T14:15:00+00:00"
+      },
+      "synthetic_event_truth": {
+        "status": "unknown",
+        "note": "An explicit counter reset occurred between samples; no independent ground truth is supplied for whether real evictions occurred; excluded from root-cause accuracy."
+      },
+      "agent_observations": [
+        {
+          "call_id": "obs_mem",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "memory",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "maxmemory_bytes": 67108864,
+            "usage_ratio": 0.96,
+            "maxmemory_policy": "allkeys-lru"
+          }
+        },
+        {
+          "call_id": "obs_hitrate",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "hitrate",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "keyspace_hits": 10,
+            "keyspace_misses": 490,
+            "hit_rate": 0.02
+          }
+        },
+        {
+          "call_id": "obs_evict_start",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:10:00+00:00",
+            "evicted_keys": 100,
+            "counter_kind": "cumulative_snapshot"
+          }
+        },
+        {
+          "call_id": "obs_evict_end",
+          "tool": "RedisTool",
+          "arguments": {
+            "action": "info",
+            "instance": "cache-demo-01"
+          },
+          "output": {
+            "instance": "cache-demo-01",
+            "redis_run_id": "run-demo-a1",
+            "observed_at": "2025-05-01T14:15:00+00:00",
+            "evicted_keys": 119,
+            "counter_kind": "cumulative_snapshot",
+            "counter_reset_between_samples": true
+          }
+        }
+      ]
+    }
+  ]
+}

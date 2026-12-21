@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches and packaging
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Inspect AI run outputs
+logs/
+logs*/
+*.eval
+*_summary.json
+
+# Local environment files
+.env
+.env.*
